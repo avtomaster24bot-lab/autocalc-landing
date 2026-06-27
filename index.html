@@ -3,194 +3,186 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AutoCalc Expert — голосовой помощник для СТО | Дефектовочный акт за 30 секунд</title>
-<meta name="description" content="Telegram-бот для автосервиса. Мастер надиктовывает заказ голосом — бот заполняет дефектовочный акт в Excel за 30 секунд. 4 варианта цен. Попробуй бесплатно 7 дней.">
-<meta name="keywords" content="дефектовочный акт, бот для СТО, автосервис автоматизация, заполнение акта голосом, Excel для СТО, Telegram бот автосервис, программа для СТО Казахстан">
+<title>AutoCalc Expert — дефектовочный акт голосом | Бот для СТО в России и Казахстане</title>
+<meta name="description" content="Telegram-бот для СТО в России и Казахстане. Мастер надиктовывает — бот заполняет дефектовочный акт в Excel за 30 секунд. 4 варианта цен. 7 дней бесплатно.">
+<meta name="keywords" content="дефектовочный акт, бот для СТО, автосервис Россия, автосервис Казахстан, заполнение акта голосом, Excel СТО, Telegram бот автосервис, программа для СТО, дефектовка голосом, автосервис Алматы, автосервис Москва, СТО автоматизация">
 <meta property="og:title" content="AutoCalc Expert — дефектовочный акт за 30 секунд">
-<meta property="og:description" content="Мастер надиктовывает голосом — бот заполняет Excel-шаблон. 4 варианта цен. Попробуй бесплатно.">
+<meta property="og:description" content="Бот для СТО в России и Казахстане. Голосом → Excel за 30 секунд. 4 варианта цен. Попробуй бесплатно.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://avtomaster24bot-lab.github.io/autocalc-landing/">
 <meta property="og:locale" content="ru_RU">
+<meta name="geo.region" content="RU, KZ">
+<meta name="geo.placename" content="Россия, Казахстан">
 <meta name="robots" content="index, follow">
 <meta name="author" content="GrifRift">
-<link rel="canonical" href="https://autocalcexpert.github.io/">
+<link rel="canonical" href="https://avtomaster24bot-lab.github.io/autocalc-landing/">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"AutoCalc Expert",
+  "description":"Telegram-бот для СТО в России и Казахстане. Заполнение дефектовочных актов голосом за 30 секунд.",
+  "applicationCategory":"BusinessApplication",
+  "operatingSystem":"Telegram",
+  "inLanguage":"ru",
+  "areaServed":["RU","KZ","BY","UZ"],
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"RUB","description":"7 дней бесплатно"},
+  "author":{"@type":"Person","name":"GrifRift","url":"https://t.me/GrifRift555"}
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --bg:#F7F6F2;
-  --card:#fff;
-  --text:#1A1A18;
-  --muted:#6B6B66;
-  --border:#E4E2D9;
-  --accent:#D94F2B;
-  --accent-light:#FDF0EC;
-  --green:#1A7A4A;
-  --green-light:#EAF5EE;
-}
+:root{--bg:#F7F6F2;--card:#fff;--text:#1A1A18;--muted:#6B6B66;--border:#E4E2D9;--accent:#D94F2B;--green:#1A7A4A;--green-light:#EAF5EE}
 html{scroll-behavior:smooth}
 body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.6}
 a{color:inherit;text-decoration:none}
 
 nav{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;padding:0 24px}
 .nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:60px}
-.nav-logo{font-family:'Manrope',sans-serif;font-weight:800;font-size:18px;letter-spacing:-0.5px}
-.nav-logo span{color:var(--accent)}
+.logo{font-family:'Manrope',sans-serif;font-weight:800;font-size:18px}.logo span{color:var(--accent)}
 .nav-links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
 .nav-links a:hover{color:var(--text)}
-.nav-cta{background:var(--accent);color:#fff;padding:9px 20px;border-radius:8px;font-size:14px;font-weight:500;transition:opacity .15s}
+.nav-cta{background:var(--accent);color:#fff;padding:9px 20px;border-radius:8px;font-size:14px;font-weight:500}
 .nav-cta:hover{opacity:.88}
 
 .hero{max-width:1100px;margin:0 auto;padding:80px 24px 60px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-.hero-tag{display:inline-flex;align-items:center;gap:8px;background:var(--green-light);color:var(--green);font-size:13px;font-weight:500;padding:6px 14px;border-radius:20px;margin-bottom:24px}
-.hero-tag::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--green)}
+.tag{display:inline-flex;align-items:center;gap:8px;background:var(--green-light);color:var(--green);font-size:13px;font-weight:500;padding:6px 14px;border-radius:20px;margin-bottom:24px}
+.tag::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--green)}
 h1{font-family:'Manrope',sans-serif;font-weight:800;font-size:44px;line-height:1.1;letter-spacing:-1.5px;margin-bottom:20px}
 h1 em{font-style:normal;color:var(--accent)}
 .hero-sub{font-size:18px;color:var(--muted);line-height:1.6;margin-bottom:32px;max-width:440px}
-.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn-primary{background:var(--accent);color:#fff;padding:14px 28px;border-radius:10px;font-weight:600;font-size:16px;transition:opacity .15s;display:inline-flex;align-items:center;gap:8px}
-.btn-primary:hover{opacity:.88}
-.btn-secondary{background:#fff;color:var(--text);padding:14px 28px;border-radius:10px;font-weight:500;font-size:16px;border:1.5px solid var(--border);transition:border-color .15s}
-.btn-secondary:hover{border-color:#aaa}
-.hero-proof{display:flex;align-items:center;gap:16px;margin-top:24px;font-size:13px;color:var(--muted)}
-.hero-proof strong{color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-p{background:var(--accent);color:#fff;padding:14px 28px;border-radius:10px;font-weight:600;font-size:16px;display:inline-flex;align-items:center;gap:8px}
+.btn-p:hover{opacity:.88}
+.btn-s{background:#fff;color:var(--text);padding:14px 28px;border-radius:10px;font-weight:500;font-size:16px;border:1.5px solid var(--border)}
+.btn-s:hover{border-color:#aaa}
+.proof{display:flex;align-items:center;gap:16px;margin-top:24px;font-size:13px;color:var(--muted)}
+.proof strong{color:var(--text)}
 
 .phone{width:280px;margin:0 auto;background:#111;border-radius:36px;padding:12px;box-shadow:0 40px 80px rgba(0,0,0,.18)}
-.phone-screen{background:#fff;border-radius:28px;overflow:hidden;min-height:480px}
-.phone-top{background:#075E54;padding:12px 16px 10px;display:flex;align-items:center;gap:10px}
-.phone-avatar{width:36px;height:36px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;font-size:16px}
-.phone-name{color:#fff;font-size:14px;font-weight:600}
-.phone-status{color:#90EE90;font-size:11px}
+.phone-screen{background:#fff;border-radius:28px;overflow:hidden}
+.ph-top{background:#075E54;padding:12px 16px 10px;display:flex;align-items:center;gap:10px}
+.ph-av{width:36px;height:36px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;font-size:16px}
+.ph-name{color:#fff;font-size:14px;font-weight:600}
+.ph-st{color:#90EE90;font-size:11px}
 .msgs{padding:12px;display:flex;flex-direction:column;gap:8px}
-.msg{padding:8px 12px;border-radius:12px;font-size:12px;line-height:1.5;max-width:85%}
-.msg-in{background:#F0F0F0;color:#111;border-bottom-left-radius:4px;align-self:flex-start}
-.msg-out{background:#DCF8C6;color:#111;border-bottom-right-radius:4px;align-self:flex-end}
-.msg-bot{background:#E8F4FD;border-left:3px solid #075E54;color:#111;border-radius:8px;font-size:11px;width:100%}
-.msg-bot .bot-label{font-weight:600;color:#075E54;font-size:10px;margin-bottom:4px}
-.msg-time{font-size:10px;color:#999;text-align:right;margin-top:2px}
+.m{padding:8px 12px;border-radius:12px;font-size:12px;line-height:1.5;max-width:85%}
+.m-in{background:#F0F0F0;color:#111;border-bottom-left-radius:4px;align-self:flex-start}
+.m-out{background:#DCF8C6;color:#111;border-bottom-right-radius:4px;align-self:flex-end}
+.m-bot{background:#E8F4FD;border-left:3px solid #075E54;border-radius:8px;font-size:11px;width:100%}
+.m-bot b{color:#075E54;font-size:10px;display:block;margin-bottom:4px}
+.mt{font-size:10px;color:#999;text-align:right;margin-top:2px}
 .typing{display:flex;align-items:center;gap:4px;padding:8px 12px;background:#F0F0F0;border-radius:12px;align-self:flex-start;width:56px}
 .dot{width:6px;height:6px;border-radius:50%;background:#aaa;animation:blink 1.2s infinite}
-.dot:nth-child(2){animation-delay:.2s}
-.dot:nth-child(3){animation-delay:.4s}
+.dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}
 @keyframes blink{0%,80%,100%{opacity:.2}40%{opacity:1}}
 
-.stats-bar{background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.stats-inner{max-width:1100px;margin:0 auto;padding:32px 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.stats{background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.stats-in{max-width:1100px;margin:0 auto;padding:32px 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .stat{text-align:center}
-.stat-num{font-family:'Manrope',sans-serif;font-size:36px;font-weight:800;color:var(--accent);line-height:1}
-.stat-label{font-size:13px;color:var(--muted);margin-top:4px}
+.stat-n{font-family:'Manrope',sans-serif;font-size:36px;font-weight:800;color:var(--accent);line-height:1}
+.stat-l{font-size:13px;color:var(--muted);margin-top:4px}
 
-.section{max-width:1100px;margin:0 auto;padding:80px 24px}
-.section-label{font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.geo{background:#fff;border-bottom:1px solid var(--border)}
+.geo-in{max-width:1100px;margin:0 auto;padding:32px 24px;text-align:center}
+.geo-label{font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.geo-flags{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;margin-bottom:12px}
+.geo-flag{text-align:center}
+.geo-flag .fi{font-size:28px;margin-bottom:4px}
+.geo-flag .fn{font-size:14px;font-weight:600}
+.geo-flag .fc{font-size:12px;color:var(--muted)}
+.geo-note{font-size:13px;color:var(--muted)}
+
+.sec{max-width:1100px;margin:0 auto;padding:80px 24px}
+.sec-label{font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
 h2{font-family:'Manrope',sans-serif;font-size:36px;font-weight:800;letter-spacing:-1px;margin-bottom:16px}
-.section-sub{font-size:18px;color:var(--muted);max-width:540px;margin-bottom:48px}
+.sec-sub{font-size:18px;color:var(--muted);max-width:540px;margin-bottom:48px}
+
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .step{background:#fff;border-radius:16px;padding:28px 24px;border:1px solid var(--border);position:relative}
-.step-num{font-family:'Manrope',sans-serif;font-size:48px;font-weight:800;color:var(--border);line-height:1;margin-bottom:16px}
+.step-n{font-family:'Manrope',sans-serif;font-size:48px;font-weight:800;color:var(--border);line-height:1;margin-bottom:16px}
 .step h3{font-size:16px;font-weight:600;margin-bottom:8px}
 .step p{font-size:14px;color:var(--muted);line-height:1.6}
-.step-arrow{position:absolute;right:-14px;top:50%;transform:translateY(-50%);width:28px;height:28px;background:#fff;border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--muted);z-index:1}
+.arr{position:absolute;right:-14px;top:50%;transform:translateY(-50%);width:28px;height:28px;background:#fff;border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--muted);z-index:1}
 
-.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.compare-card{background:#fff;border-radius:16px;padding:32px;border:1px solid var(--border)}
-.compare-card.good{border-color:var(--green);border-width:2px}
-.compare-head{display:flex;align-items:center;gap:12px;margin-bottom:24px}
-.compare-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px}
-.compare-icon.bad{background:#FFE8E8}
-.compare-icon.good{background:var(--green-light)}
-.compare-title{font-weight:700;font-size:18px}
-.compare-list{list-style:none;display:flex;flex-direction:column;gap:12px}
-.compare-list li{font-size:14px;display:flex;gap:10px;align-items:flex-start;line-height:1.5}
-.compare-list li::before{flex-shrink:0;margin-top:2px}
-.compare-list.bad-list li::before{content:'✗';color:var(--accent);font-weight:700}
-.compare-list.good-list li::before{content:'✓';color:var(--green);font-weight:700}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.cmp-c{background:#fff;border-radius:16px;padding:32px;border:1px solid var(--border)}
+.cmp-c.good{border-color:var(--green);border-width:2px}
+.cmp-h{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.cmp-ic{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.cmp-ic.bad{background:#FFE8E8}.cmp-ic.good{background:var(--green-light)}
+.cmp-t{font-weight:700;font-size:18px}
+.cmp-l{list-style:none;display:flex;flex-direction:column;gap:12px}
+.cmp-l li{font-size:14px;display:flex;gap:10px;align-items:flex-start;line-height:1.5}
+.cmp-l li::before{flex-shrink:0;margin-top:2px}
+.cmp-l.bad li::before{content:'✗';color:var(--accent);font-weight:700}
+.cmp-l.good li::before{content:'✓';color:var(--green);font-weight:700}
 
-.pricing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.price-card{background:#fff;border-radius:16px;padding:28px 24px;border:1px solid var(--border)}
-.price-card.featured{border-color:var(--accent);border-width:2px;position:relative}
-.price-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-size:11px;font-weight:600;padding:4px 14px;border-radius:20px;white-space:nowrap}
-.price-name{font-weight:700;font-size:16px;margin-bottom:4px}
-.price-desc{font-size:12px;color:var(--muted);margin-bottom:20px}
-.price-amount{font-family:'Manrope',sans-serif;font-size:32px;font-weight:800;line-height:1;margin-bottom:4px}
-.price-amount span{font-size:14px;font-weight:400;color:var(--muted)}
-.price-period{font-size:12px;color:var(--muted);margin-bottom:20px}
-.price-features{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:24px}
-.price-features li{font-size:13px;display:flex;gap:8px;align-items:center}
-.price-features li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0}
-.price-features li.no::before{content:'—';color:var(--border)}
-.price-features li.no{color:var(--muted)}
-.price-btn{width:100%;padding:12px;border-radius:8px;font-size:14px;font-weight:600;text-align:center;border:1.5px solid var(--border);cursor:pointer;transition:.15s;display:block}
-.price-btn:hover{border-color:#aaa}
-.price-btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
-.price-btn.primary:hover{opacity:.88}
+.pgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.pc{background:#fff;border-radius:16px;padding:24px 20px;border:1px solid var(--border);position:relative;display:flex;flex-direction:column}
+.pc.feat{border-color:var(--accent);border-width:2px}
+.pbadge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-size:11px;font-weight:600;padding:4px 12px;border-radius:20px;white-space:nowrap}
+.pname{font-weight:700;font-size:15px;margin-bottom:2px}
+.pdesc{font-size:11px;color:var(--muted);margin-bottom:16px}
+.pamt{font-family:'Manrope',sans-serif;font-size:26px;font-weight:800;line-height:1;margin-bottom:2px}
+.pamt span{font-size:13px;font-weight:400;color:var(--muted)}
+.pper{font-size:11px;color:var(--muted);margin-bottom:16px}
+.pf{list-style:none;display:flex;flex-direction:column;gap:6px;margin-bottom:20px;flex:1}
+.pf li{font-size:12px;display:flex;gap:6px;align-items:flex-start}
+.pf li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0;font-size:11px}
+.pf li.no::before{content:'—';color:var(--border)}
+.pf li.no{color:var(--muted)}
+.pbtn{width:100%;padding:10px;border-radius:8px;font-size:13px;font-weight:600;text-align:center;border:1.5px solid var(--border);display:block;cursor:pointer}
+.pbtn:hover{border-color:#aaa}
+.pbtn.pr{background:var(--accent);color:#fff;border-color:var(--accent)}
+.pbtn.pr:hover{opacity:.88}
 
-.faq{display:flex;flex-direction:column;gap:0}
-.faq-item{border-top:1px solid var(--border);padding:24px 0}
-.faq-item:last-child{border-bottom:1px solid var(--border)}
-.faq-q{font-size:17px;font-weight:600;margin-bottom:10px;cursor:pointer}
+.faq{display:flex;flex-direction:column}
+.faq-i{border-top:1px solid var(--border);padding:24px 0}
+.faq-i:last-child{border-bottom:1px solid var(--border)}
+.faq-q{font-size:17px;font-weight:600;margin-bottom:10px}
 .faq-a{font-size:15px;color:var(--muted);line-height:1.7}
 
-.trial-banner{background:#1A1A18;border-radius:24px;padding:70px 60px;text-align:center;margin:0 24px}
-.trial-banner h2{color:#fff;font-size:42px;margin-bottom:12px}
-.trial-banner p{color:#888;font-size:18px;margin-bottom:32px;max-width:500px;margin-left:auto;margin-right:auto}
-.trial-small{color:#555;font-size:13px;margin-top:16px}
-.trial-small a{color:#888;text-decoration:underline}
+.banner{background:#1A1A18;border-radius:24px;padding:70px 60px;text-align:center;margin:0 24px}
+.banner h2{color:#fff;font-size:42px;margin-bottom:12px}
+.banner p{color:#888;font-size:18px;margin-bottom:32px;max-width:500px;margin-left:auto;margin-right:auto}
+.banner-note{color:#555;font-size:13px;margin-top:16px}
+.banner-note a{color:#888;text-decoration:underline}
 
 footer{background:#fff;border-top:1px solid var(--border);padding:40px 24px}
-.footer-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
-.footer-logo{font-family:'Manrope',sans-serif;font-weight:800;font-size:16px}
-.footer-logo span{color:var(--accent)}
-.footer-links{display:flex;gap:24px;font-size:14px;color:var(--muted)}
-.footer-links a:hover{color:var(--text)}
-.footer-copy{font-size:13px;color:var(--muted)}
+.foot-in{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.foot-links{display:flex;gap:24px;font-size:14px;color:var(--muted)}
+.foot-links a:hover{color:var(--text)}
+.foot-copy{font-size:13px;color:var(--muted)}
 
+@media(max-width:1000px){.pgrid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:900px){
   .hero{grid-template-columns:1fr;padding:40px 16px}
   .phone{display:none}
   h1{font-size:32px}
   .steps{grid-template-columns:1fr 1fr}
-  .step-arrow{display:none}
-  .pricing-grid{grid-template-columns:1fr 1fr}
-  .trial-banner{padding:40px 24px;margin:0 16px}
-  .trial-banner h2{font-size:28px}
+  .arr{display:none}
+  .banner{padding:40px 24px;margin:0 16px}
+  .banner h2{font-size:28px}
   .nav-links{display:none}
 }
 @media(max-width:600px){
-  .stats-inner{grid-template-columns:repeat(2,1fr)}
+  .stats-in{grid-template-columns:repeat(2,1fr)}
   .steps{grid-template-columns:1fr}
-  .compare-grid{grid-template-columns:1fr}
-  .pricing-grid{grid-template-columns:1fr}
+  .cmp{grid-template-columns:1fr}
+  .pgrid{grid-template-columns:1fr 1fr}
+  .geo-flags{gap:20px}
 }
+@media(max-width:400px){.pgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
-<!-- Структурированные данные для Google -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "AutoCalc Expert",
-  "description": "Telegram-бот для автосервиса. Заполнение дефектовочных актов голосом за 30 секунд.",
-  "applicationCategory": "BusinessApplication",
-  "operatingSystem": "Telegram",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "KZT",
-    "description": "7 дней бесплатно"
-  },
-  "author": {
-    "@type": "Person",
-    "name": "GrifRift",
-    "url": "https://t.me/GrifRift555"
-  }
-}
-</script>
-
 <nav>
   <div class="nav-inner">
-    <div class="nav-logo">Auto<span>Calc</span> Expert</div>
+    <div class="logo">Auto<span>Calc</span> Expert</div>
     <div class="nav-links">
       <a href="#how">Как работает</a>
       <a href="#compare">Зачем это</a>
@@ -204,123 +196,105 @@ footer{background:#fff;border-top:1px solid var(--border);padding:40px 24px}
 
 <main>
 
-<!-- HERO -->
 <section>
-  <div class="hero">
-    <div>
-      <div class="hero-tag">Бесплатный пробный период — 7 дней</div>
-      <h1>Дефектовочный акт голосом — за <em>30 секунд</em></h1>
-      <p class="hero-sub">Мастер надиктовывает работы и запчасти. Бот заполняет ваш Excel-шаблон и считает цены с наценкой. Никакой ручной работы.</p>
-      <div class="hero-btns">
-        <a href="https://t.me/Auto_calculator_auto_bot" class="btn-primary">Попробовать в Telegram →</a>
-        <a href="https://t.me/GrifRift555" class="btn-secondary">Заказать для СТО</a>
-      </div>
-      <div class="hero-proof">
-        <div>⏱ <strong>15 минут → 30 секунд</strong> на один акт</div>
-        <div>· Groq Whisper + ИИ</div>
-      </div>
+<div class="hero">
+  <div>
+    <div class="tag">7 дней бесплатно — без карты</div>
+    <h1>Дефектовочный акт голосом за <em>30 секунд</em></h1>
+    <p class="hero-sub">Мастер надиктовывает работы и запчасти. Бот заполняет ваш Excel-шаблон и выдаёт 4 варианта цен. Работает по всей России и Казахстану.</p>
+    <div class="btns">
+      <a href="https://t.me/Auto_calculator_auto_bot" class="btn-p">Попробовать в Telegram →</a>
+      <a href="https://t.me/GrifRift555" class="btn-s">Заказать для СТО</a>
     </div>
-    <div>
-      <div class="phone">
-        <div class="phone-screen">
-          <div class="phone-top">
-            <div class="phone-avatar">🤖</div>
-            <div>
-              <div class="phone-name">AutoCalc Expert</div>
-              <div class="phone-status">онлайн</div>
-            </div>
+    <div class="proof">
+      <div>⏱ <strong>15 минут → 30 секунд</strong> на один акт</div>
+      <div>· Groq Whisper + ИИ</div>
+    </div>
+  </div>
+  <div>
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="ph-top">
+          <div class="ph-av">🤖</div>
+          <div><div class="ph-name">AutoCalc Expert</div><div class="ph-st">онлайн</div></div>
+        </div>
+        <div class="msgs">
+          <div class="m m-out">🎤 Замена колодок четыре тысячи, колодки передние семь тысяч, замена масла полторы, масло 5W30 три тысячи<div class="mt">10:42</div></div>
+          <div class="typing"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+          <div class="m m-bot">
+            <b>📋 Позиции акта:</b>
+            1. 🔧 Замена колодок — 4 000 ₽/₸<br>&nbsp;&nbsp;&nbsp;🔩 Колодки передние — 7 000<br><br>
+            2. 🔧 Замена масла — 1 500<br>&nbsp;&nbsp;&nbsp;🔩 Масло 5W30 — 3 000<br><br>
+            💰 Итого: 15 500 | +20%: 18 600
+            <div class="mt">10:42</div>
           </div>
-          <div class="msgs">
-            <div class="msg msg-out">🎤 Замена колодок четыре тысячи, колодки передние семь тысяч, замена масла полторы, масло 5W30 три тысячи<div class="msg-time">10:42</div></div>
-            <div class="typing"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
-            <div class="msg msg-bot">
-              <div class="bot-label">📋 Позиции акта:</div>
-              <div>1. 🔧 Замена колодок — 4 000 ₸<br>&nbsp;&nbsp;&nbsp;🔩 Колодки передние — 7 000 ₸</div><br>
-              <div>2. 🔧 Замена масла — 1 500 ₸<br>&nbsp;&nbsp;&nbsp;🔩 Масло 5W30 — 3 000 ₸</div><br>
-              <div>💰 Итого: 15 500 ₸<br>+20%: 18 600 ₸ | +32%: 20 460 ₸</div>
-              <div class="msg-time">10:42</div>
-            </div>
-            <div class="msg msg-out">✅<div class="msg-time">10:42</div></div>
-            <div class="msg msg-bot">
-              <div class="bot-label">📎 Готово!</div>
-              Акт_145_20260627.xlsx — 4 листа: База / +12% / +20% / +32%
-              <div class="msg-time">10:42</div>
-            </div>
+          <div class="m m-out">✅<div class="mt">10:42</div></div>
+          <div class="m m-bot">
+            <b>📎 Готово!</b>
+            Акт_145.xlsx — 4 листа: База / +12% / +20% / +32%
+            <div class="mt">10:42</div>
           </div>
         </div>
       </div>
     </div>
   </div>
+</div>
 </section>
 
-<!-- STATS -->
-<div class="stats-bar">
-  <div class="stats-inner">
-    <div class="stat"><div class="stat-num">30 сек</div><div class="stat-label">на один дефектовочный акт</div></div>
-    <div class="stat"><div class="stat-num">97%</div><div class="stat-label">экономия времени мастера</div></div>
-    <div class="stat"><div class="stat-num">4</div><div class="stat-label">варианта цен в одном файле</div></div>
-    <div class="stat"><div class="stat-num">0 ₸</div><div class="stat-label">7 дней бесплатно, без карты</div></div>
+<div class="stats">
+  <div class="stats-in">
+    <div class="stat"><div class="stat-n">30 сек</div><div class="stat-l">на один дефектовочный акт</div></div>
+    <div class="stat"><div class="stat-n">97%</div><div class="stat-l">экономия времени мастера</div></div>
+    <div class="stat"><div class="stat-n">4</div><div class="stat-l">варианта цен в одном файле</div></div>
+    <div class="stat"><div class="stat-n">0 ₽</div><div class="stat-l">7 дней бесплатно, без карты</div></div>
   </div>
 </div>
 
-<!-- HOW IT WORKS -->
-<section class="section" id="how">
-  <div class="section-label">Как это работает</div>
+<div class="geo">
+  <div class="geo-in">
+    <div class="geo-label">Работаем по всему СНГ</div>
+    <div class="geo-flags">
+      <div class="geo-flag"><div class="fi">🇷🇺</div><div class="fn">Россия</div><div class="fc">рублей · RU</div></div>
+      <div class="geo-flag"><div class="fi">🇰🇿</div><div class="fn">Казахстан</div><div class="fc">тенге · KZ</div></div>
+      <div class="geo-flag"><div class="fi">🇧🇾</div><div class="fn">Беларусь</div><div class="fc">рублей · BY</div></div>
+      <div class="geo-flag"><div class="fi">🇺🇿</div><div class="fn">Узбекистан</div><div class="fc">сум · UZ</div></div>
+      <div class="geo-flag"><div class="fi">🌍</div><div class="fn">Весь СНГ</div><div class="fc">любая валюта</div></div>
+    </div>
+    <div class="geo-note">На русском языке · Понимает сленг механиков · Цены в вашей валюте</div>
+  </div>
+</div>
+
+<section class="sec" id="how">
+  <div class="sec-label">Как это работает</div>
   <h2>Четыре шага — и акт готов</h2>
-  <p class="section-sub">Мастер не отрывается от работы. Руки в масле — не проблема: всё голосом с телефона.</p>
+  <p class="sec-sub">Мастер не отрывается от работы. Руки в масле — не проблема: всё голосом с телефона.</p>
   <div class="steps">
-    <div class="step">
-      <div class="step-num">01</div>
-      <h3>Загрузи шаблон</h3>
-      <p>Отправь свой фирменный бланк .xlsx или .xls. Бот работает с ним — ничего переделывать не нужно.</p>
-      <div class="step-arrow">→</div>
-    </div>
-    <div class="step">
-      <div class="step-num">02</div>
-      <h3>Надиктуй заказ</h3>
-      <p>«Замена колодок четыре тысячи, колодки передние семь тысяч.» Говори как обычно — бот понимает сленг.</p>
-      <div class="step-arrow">→</div>
-    </div>
-    <div class="step">
-      <div class="step-num">03</div>
-      <h3>Проверь и поправь</h3>
-      <p>Бот показывает все позиции. Нажимаешь на любую — редактируешь работу или запчасть отдельно.</p>
-      <div class="step-arrow">→</div>
-    </div>
-    <div class="step">
-      <div class="step-num">04</div>
-      <h3>Получи Excel</h3>
-      <p>Готовый файл с 4 листами: базовая цена, +12%, +20%, +32%. Распечатай нужный вариант.</p>
-    </div>
+    <div class="step"><div class="step-n">01</div><h3>Загрузи шаблон</h3><p>Отправь свой фирменный бланк .xlsx или .xls. Бот работает с ним — ничего переделывать не нужно.</p><div class="arr">→</div></div>
+    <div class="step"><div class="step-n">02</div><h3>Надиктуй заказ</h3><p>«Замена колодок четыре тысячи, колодки передние семь тысяч.» Говори как обычно — бот понимает сленг.</p><div class="arr">→</div></div>
+    <div class="step"><div class="step-n">03</div><h3>Проверь и поправь</h3><p>Бот показывает все позиции. Нажимаешь на любую — редактируешь работу или запчасть отдельно.</p><div class="arr">→</div></div>
+    <div class="step"><div class="step-n">04</div><h3>Получи Excel</h3><p>Готовый файл с 4 листами: базовая цена, +12%, +20%, +32%. Распечатай нужный вариант.</p></div>
   </div>
 </section>
 
-<!-- COMPARE -->
-<section class="section" id="compare" style="padding-top:0">
-  <div class="section-label">Зачем это нужно</div>
+<section class="sec" id="compare" style="padding-top:0">
+  <div class="sec-label">Зачем это нужно</div>
   <h2>До и после</h2>
-  <p class="section-sub">При 10 заказах в день мастер тратит 2.5 часа только на бумаги. Бот сокращает это до 5 минут.</p>
-  <div class="compare-grid">
-    <div class="compare-card">
-      <div class="compare-head">
-        <div class="compare-icon bad">😤</div>
-        <div class="compare-title">Без бота</div>
-      </div>
-      <ul class="compare-list bad-list">
+  <p class="sec-sub">При 10 заказах в день мастер тратит 2.5 часа только на бумаги. Бот сокращает это до 5 минут.</p>
+  <div class="cmp">
+    <div class="cmp-c">
+      <div class="cmp-h"><div class="cmp-ic bad">😤</div><div class="cmp-t">Без бота</div></div>
+      <ul class="cmp-l bad">
         <li>15 минут на каждый акт вручную</li>
         <li>Ошибки при подсчёте — пересчитывай заново</li>
         <li>Мастер отвлекается от машины</li>
-        <li>Один вариант цены — для разных целей не подходит</li>
+        <li>Один вариант цены — не подходит для разных целей</li>
         <li>Бумаги теряются, почерк не читается</li>
         <li>2.5 часа в день только на документы</li>
       </ul>
     </div>
-    <div class="compare-card good">
-      <div class="compare-head">
-        <div class="compare-icon good">🚀</div>
-        <div class="compare-title">С AutoCalc Expert</div>
-      </div>
-      <ul class="compare-list good-list">
+    <div class="cmp-c good">
+      <div class="cmp-h"><div class="cmp-ic good">🚀</div><div class="cmp-t">С AutoCalc Expert</div></div>
+      <ul class="cmp-l good">
         <li>30 секунд — голосом с телефона</li>
         <li>Бот считает точно, ошибок нет</li>
         <li>Руки в масле — говоришь и работаешь</li>
@@ -332,125 +306,140 @@ footer{background:#fff;border-top:1px solid var(--border);padding:40px 24px}
   </div>
 </section>
 
-<!-- PRICING -->
-<section class="section" id="pricing" style="padding-top:0">
-  <div class="section-label">Тарифы</div>
+<section class="sec" id="pricing" style="padding-top:0">
+  <div class="sec-label">Тарифы</div>
   <h2>Прозрачная цена</h2>
-  <p class="section-sub">Начни бесплатно. Платишь только когда убедишься что это работает.</p>
-  <div class="pricing-grid">
-    <div class="price-card">
-      <div class="price-name">Пробный</div>
-      <div class="price-desc">Попробовать</div>
-      <div class="price-amount">0 <span>₸</span></div>
-      <div class="price-period">7 дней бесплатно</div>
-      <ul class="price-features">
+  <p class="sec-sub">Начни бесплатно. Платишь только когда убедишься что это работает.</p>
+  <div class="pgrid">
+
+    <div class="pc">
+      <div class="pname">Пробный</div>
+      <div class="pdesc">Попробовать</div>
+      <div class="pamt">0 <span>₽/₸</span></div>
+      <div class="pper">7 дней бесплатно</div>
+      <ul class="pf">
         <li>1 мастер</li>
         <li>Ваш шаблон Excel</li>
         <li>Голосовой ввод</li>
         <li>4 варианта цен</li>
-        <li class="no">Без ограничений по заказам</li>
+        <li class="no">Без статистики</li>
       </ul>
-      <a href="https://t.me/Auto_calculator_auto_bot" class="price-btn">Начать бесплатно</a>
+      <a href="https://t.me/Auto_calculator_auto_bot" class="pbtn">Начать бесплатно</a>
     </div>
-    <div class="price-card featured">
-      <div class="price-badge">Самый популярный</div>
-      <div class="price-name">Старт</div>
-      <div class="price-desc">Маленькое СТО</div>
-      <div class="price-amount">9 900 <span>₸</span></div>
-      <div class="price-period">в месяц · 1 мастер</div>
-      <ul class="price-features">
+
+    <div class="pc feat">
+      <div class="pbadge">Популярный</div>
+      <div class="pname">Старт</div>
+      <div class="pdesc">Маленькое СТО</div>
+      <div class="pamt">9 900 <span>₸</span></div>
+      <div class="pper">в месяц · 1 мастер</div>
+      <ul class="pf">
         <li>1 мастер</li>
-        <li>50 заказов в месяц</li>
+        <li>50 заказов/мес</li>
         <li>2 шаблона</li>
         <li>Голосовой ввод</li>
         <li>4 варианта цен</li>
       </ul>
-      <a href="https://t.me/GrifRift555" class="price-btn primary">Подключить</a>
+      <a href="https://t.me/GrifRift555" class="pbtn pr">Подключить</a>
     </div>
-    <div class="price-card">
-      <div class="price-name">Бизнес</div>
-      <div class="price-desc">Среднее СТО</div>
-      <div class="price-amount">19 900 <span>₸</span></div>
-      <div class="price-period">в месяц · до 3 мастеров</div>
-      <ul class="price-features">
+
+    <div class="pc">
+      <div class="pname">Бизнес</div>
+      <div class="pdesc">Среднее СТО</div>
+      <div class="pamt">19 900 <span>₸</span></div>
+      <div class="pper">в месяц · до 3 мастеров</div>
+      <ul class="pf">
         <li>3 мастера</li>
-        <li>200 заказов в месяц</li>
+        <li>200 заказов/мес</li>
         <li>5 шаблонов</li>
         <li>Статистика по боксам</li>
         <li>Экспорт истории</li>
       </ul>
-      <a href="https://t.me/GrifRift555" class="price-btn">Подключить</a>
+      <a href="https://t.me/GrifRift555" class="pbtn">Подключить</a>
     </div>
-    <div class="price-card">
-      <div class="price-name">Корп</div>
-      <div class="price-desc">Крупное СТО / сеть</div>
-      <div class="price-amount">36 000 <span>₸</span></div>
-      <div class="price-period">в месяц · до 5 мастеров</div>
-      <ul class="price-features">
+
+    <div class="pc">
+      <div class="pname">Корп</div>
+      <div class="pdesc">Крупное СТО</div>
+      <div class="pamt">36 000 <span>₸</span></div>
+      <div class="pper">в месяц · до 5 мастеров</div>
+      <ul class="pf">
         <li>5 мастеров</li>
         <li>Безлимит заказов</li>
         <li>10 шаблонов</li>
         <li>Приоритетная поддержка</li>
         <li>Обучение персонала</li>
       </ul>
-      <a href="https://t.me/GrifRift555" class="price-btn">Подключить</a>
+      <a href="https://t.me/GrifRift555" class="pbtn">Подключить</a>
     </div>
+
+    <div class="pc">
+      <div class="pname">Enterprise</div>
+      <div class="pdesc">Сети автоцентров</div>
+      <div class="pamt">59 000 <span>₸</span></div>
+      <div class="pper">в месяц · 10+ мастеров</div>
+      <ul class="pf">
+        <li>10+ мастеров</li>
+        <li>Безлимит заказов</li>
+        <li>Все шаблоны</li>
+        <li>Белый лейбл</li>
+        <li>Персональный менеджер</li>
+      </ul>
+      <a href="https://t.me/GrifRift555" class="pbtn">Подключить</a>
+    </div>
+
   </div>
 </section>
 
-<!-- FAQ -->
-<section class="section" id="faq" style="padding-top:0">
-  <div class="section-label">Часто спрашивают</div>
+<section class="sec" id="faq" style="padding-top:0">
+  <div class="sec-label">Часто спрашивают</div>
   <h2>Ответы на вопросы</h2>
-  <p class="section-sub" style="margin-bottom:32px">Если не нашёл ответ — напиши в <a href="https://t.me/GrifRift555" style="color:var(--accent)">Telegram</a>.</p>
+  <p class="sec-sub" style="margin-bottom:32px">Не нашёл ответ — напиши в <a href="https://t.me/GrifRift555" style="color:var(--accent)">Telegram</a>.</p>
   <div class="faq">
-    <div class="faq-item">
+    <div class="faq-i">
       <div class="faq-q">Нужно ли переделывать наш шаблон Excel?</div>
-      <div class="faq-a">Нет. Бот работает с вашим фирменным бланком. Просто отправьте .xlsx или .xls файл — бот заполнит именно его, сохраняя все ваши стили, шрифты и объединённые ячейки.</div>
+      <div class="faq-a">Нет. Бот работает с вашим фирменным бланком без изменений. Просто отправьте .xlsx или .xls — бот заполнит его, сохраняя все стили, шрифты, объединённые ячейки и примечания.</div>
     </div>
-    <div class="faq-item">
+    <div class="faq-i">
+      <div class="faq-q">Бот работает в России? Поддерживает рубли?</div>
+      <div class="faq-a">Да, полностью. Бот работает по всей России и Казахстану. Цены — в любой валюте: рубли, тенге, сум. Язык — русский, понимает региональный сленг механиков.</div>
+    </div>
+    <div class="faq-i">
       <div class="faq-q">Что если мастер говорит неразборчиво или использует сленг?</div>
-      <div class="faq-a">Бот использует Groq Whisper — одну из лучших систем распознавания речи на русском языке. Он понимает профессиональный автомобильный сленг: «колодки по кругу», «ходовку глянуть», «движка», «тормозуха» и так далее. Перед отправкой вы всегда видите расшифровку и можете поправить любую позицию.</div>
+      <div class="faq-a">Бот использует Groq Whisper — лучшую систему распознавания речи на русском. Понимает: «колодки по кругу», «ходовку глянуть», «движка», «тормозуха». Перед отправкой всегда видишь расшифровку и можешь поправить.</div>
     </div>
-    <div class="faq-item">
-      <div class="faq-q">Как получить доступ нескольким мастерам?</div>
-      <div class="faq-a">На тарифе Бизнес — до 3 мастеров, на Корп — до 5. Каждый мастер работает в своём Telegram-аккаунте. Все заказы видит администратор. Напишите нам — настроим за 15 минут.</div>
+    <div class="faq-i">
+      <div class="faq-q">Как подключить нескольких мастеров?</div>
+      <div class="faq-a">На тарифе Бизнес — до 3 мастеров, Корп — до 5, Enterprise — 10+. Каждый работает в своём Telegram. Все заказы видит администратор. Настройка за 15 минут.</div>
     </div>
-    <div class="faq-item">
-      <div class="faq-q">Данные куда-то передаются? Это безопасно?</div>
-      <div class="faq-a">Голосовые сообщения отправляются на сервер Groq (США) только для распознавания — и не сохраняются. Все данные заказов хранятся на вашем сервере или локально. Мы не имеем доступа к вашим актам и шаблонам.</div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q">Можно ли заказать бота под своё СТО с другим дизайном?</div>
-      <div class="faq-a">Да. Напишите <a href="https://t.me/GrifRift555" style="color:var(--accent)">@GrifRift555</a> — обсудим ваши требования и сделаем индивидуальное решение: другое название, логотип, интеграция с вашей CRM.</div>
+    <div class="faq-i">
+      <div class="faq-q">Можно заказать бота под своё СТО с другим названием?</div>
+      <div class="faq-a">Да, тариф Enterprise включает белый лейбл. Напишите <a href="https://t.me/GrifRift555" style="color:var(--accent)">@GrifRift555</a> — сделаем под ваш бренд: другое название, логотип, интеграция с CRM.</div>
     </div>
   </div>
 </section>
 
-<!-- CTA BANNER -->
 <div style="max-width:1100px;margin:0 auto;padding:0 24px 80px">
-  <div class="trial-banner">
+  <div class="banner">
     <h2>Попробуй прямо сейчас</h2>
-    <p>Открой бота, загрузи шаблон и надиктуй первый заказ. Это займёт 2 минуты — и ты сразу увидишь как это работает.</p>
-    <a href="https://t.me/Auto_calculator_auto_bot" class="btn-primary" style="font-size:17px;padding:16px 36px;display:inline-flex">
-      Открыть @Auto_calculator_auto_bot →
-    </a>
-    <div class="trial-small">Вопросы и подключение для СТО: <a href="https://t.me/GrifRift555">@GrifRift555</a></div>
+    <p>Открой бота, загрузи шаблон и надиктуй первый заказ. 2 минуты — и ты увидишь как это работает.</p>
+    <a href="https://t.me/Auto_calculator_auto_bot" class="btn-p" style="font-size:17px;padding:16px 36px;display:inline-flex">Открыть @Auto_calculator_auto_bot →</a>
+    <div class="banner-note">Вопросы и подключение для СТО: <a href="https://t.me/GrifRift555">@GrifRift555</a></div>
   </div>
 </div>
 
 </main>
 
 <footer>
-  <div class="footer-inner">
-    <div class="footer-logo">Auto<span>Calc</span> Expert</div>
-    <div class="footer-links">
+  <div class="foot-in">
+    <div class="logo">Auto<span>Calc</span> Expert</div>
+    <div class="foot-links">
       <a href="https://t.me/Auto_calculator_auto_bot">Telegram-бот</a>
       <a href="https://t.me/GrifRift555">Разработчик</a>
       <a href="#how">Как работает</a>
       <a href="#pricing">Тарифы</a>
     </div>
-    <div class="footer-copy">Голосовой помощник для автосервиса · 2026</div>
+    <div class="foot-copy">Россия · Казахстан · СНГ · 2026</div>
   </div>
 </footer>
 
