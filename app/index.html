@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>AutoCalc Expert — дефектовочный акт голосом онлайн</title>
+<meta name="description" content="Надиктуйте работы и запчасти — сайт заполнит дефектовочный акт в Excel с 4 вариантами цен: База, +12%, +20%, +32%. Работает в браузере, без установки.">
+<meta name="theme-color" content="#D94F2B">
+<link rel="canonical" href="https://avtomaster24bot-lab.github.io/autocalc-landing/app/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=1">
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="../">Auto<span>Calc</span> Expert</a>
+    <a class="nav-link" href="../#pricing">Тарифы</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="intro">
+    <div class="tag">Работает прямо в браузере</div>
+    <h1>Дефектовочный акт <em>голосом</em></h1>
+    <p>Выберите шаблон, надиктуйте работы и запчасти, проверьте позиции — и скачайте Excel с 4 листами: База, +12%, +20%, +32%.</p>
+  </header>
+
+  <!-- 1. Шаблон -->
+  <section class="card" id="step-template">
+    <div class="card-h"><span class="num">1</span><h2>Шаблон</h2></div>
+    <div class="choice">
+      <label class="opt"><input type="radio" name="tpl" value="builtin" checked><span><b>Встроенный дефектовочный акт</b><small>Готовый бланк СТО — можно начать сразу</small></span></label>
+      <label class="opt"><input type="radio" name="tpl" value="custom"><span><b>Свой шаблон Excel (.xlsx)</b><small>Ваш фирменный бланк — стили и объединения сохраняются</small></span></label>
+    </div>
+    <div id="custom-box" class="custom-box" hidden>
+      <label class="file-btn"><input type="file" id="tpl-file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,.xls,application/vnd.ms-excel"><span>📎 Выбрать файл</span></label>
+      <p class="hint">Нужен файл <b>.xlsx</b>. Если бланк в старом формате <b>.xls</b> — откройте его в Excel или Google Таблицах и сохраните как .xlsx. Сайт ищет строку с заголовками «Наименование работ», «Наименование запчастей», «Кол-во», «Цена», «Сумма» и строку «Итого» под ними.</p>
+    </div>
+    <div id="tpl-status" class="status"></div>
+    <a class="link-sm" href="template.xlsx" download="Шаблон_дефектовочный_акт.xlsx">Скачать встроенный шаблон</a>
+  </section>
+
+  <!-- 2. Шапка -->
+  <section class="card" id="step-meta">
+    <div class="card-h"><span class="num">2</span><h2>Шапка акта</h2><span class="opt-tag">необязательно</span></div>
+    <div class="grid">
+      <label class="fld wide"><span>Организация</span><input id="m-org_name" autocomplete="organization" placeholder="Название СТО"></label>
+      <label class="fld"><span>Дата</span><input id="m-date" placeholder="дд.мм.гггг"></label>
+      <label class="fld"><span>№ заказа / акта</span><input id="m-order_num" inputmode="numeric" placeholder="1"></label>
+      <label class="fld"><span>Гос. номер</span><input id="m-gov_num" placeholder="777 ABC 02"></label>
+      <label class="fld"><span>Марка / модель</span><input id="m-car_model" placeholder="Toyota Camry"></label>
+      <label class="fld"><span>VIN / номер кузова</span><input id="m-vin" autocapitalize="characters" placeholder="JT…"></label>
+      <label class="fld"><span>Одометр</span><input id="m-odometer" inputmode="numeric" placeholder="120 000"></label>
+    </div>
+    <p class="hint">Название организации запоминается на этом устройстве.</p>
+  </section>
+
+  <!-- 3. Диктовка -->
+  <section class="card" id="step-dictate">
+    <div class="card-h"><span class="num">3</span><h2>Надиктуйте заказ</h2></div>
+    <p class="hint top">Говорите всё сразу, как обычно: «Замена колодок четыре тысячи, колодки передние семь тысяч, замена масла полторы, масло 5W30 три тысячи».</p>
+    <div class="mic-row">
+      <button type="button" id="mic" class="mic" aria-pressed="false"><span class="mic-ic">🎤</span><span id="mic-label">Начать диктовку</span></button>
+      <div id="mic-status" class="mic-status"></div>
+    </div>
+    <div id="audio-box" class="audio-box" hidden>
+      <label class="btn-s small"><input type="file" id="audio-file" accept="audio/*" hidden>🎧 Загрузить аудио</label>
+      <button type="button" id="rec" class="btn-s small">⏺ Записать аудио</button>
+      <span id="audio-status" class="hint inline"></span>
+    </div>
+    <label class="fld"><span>Текст заказа — можно поправить перед распознаванием</span>
+      <textarea id="text" rows="5" placeholder="Нажмите микрофон или напишите текст. Можно и голосовым вводом клавиатуры телефона."></textarea></label>
+    <div class="row-btns">
+      <button type="button" id="parse" class="btn-p">Распознать позиции →</button>
+      <button type="button" id="example" class="btn-s">Пример</button>
+      <button type="button" id="clear-text" class="btn-s">Очистить</button>
+    </div>
+    <div id="parse-status" class="status"></div>
+  </section>
+
+  <!-- 4. Позиции -->
+  <section class="card" id="step-rows">
+    <div class="card-h"><span class="num">4</span><h2>Проверьте позиции</h2></div>
+    <div class="cols-h"><span>🔧 Работа</span><span>🔩 Запчасть</span></div>
+    <div id="rows" class="rows"></div>
+    <div id="rows-empty" class="empty">Пока пусто. Надиктуйте заказ или добавьте позицию вручную.</div>
+    <div class="row-btns">
+      <button type="button" id="add-work" class="btn-s small">＋ Работа</button>
+      <button type="button" id="add-part" class="btn-s small">＋ Запчасть</button>
+      <button type="button" id="clear-rows" class="btn-s small ghost">Очистить список</button>
+    </div>
+    <div id="totals" class="totals"></div>
+  </section>
+
+  <!-- 5. Excel -->
+  <section class="card" id="step-download">
+    <div class="card-h"><span class="num">5</span><h2>Скачайте Excel</h2></div>
+    <p class="hint top">Файл сохранится на телефон или компьютер: 4 листа — База, +12%, +20%, +32%. Итоги считаются формулами.</p>
+    <div class="row-btns">
+      <button type="button" id="download" class="btn-p big">⬇ Скачать акт</button>
+      <button type="button" id="share" class="btn-s" hidden>Отправить…</button>
+    </div>
+    <div id="dl-status" class="status"></div>
+    <button type="button" id="new-act" class="link-sm as-btn">Начать новый акт</button>
+  </section>
+
+  <p class="foot">Вопросы и подключение для СТО: <a href="https://t.me/GrifRift555">@GrifRift555</a> · <a href="../">О сервисе</a></p>
+</main>
+
+<dialog id="edit">
+  <form method="dialog" id="edit-form">
+    <h3 id="edit-title">Позиция</h3>
+    <label class="fld"><span>Название</span><input id="e-name" required></label>
+    <div class="grid two">
+      <label class="fld"><span>Цена</span><input id="e-price" inputmode="decimal" placeholder="0"></label>
+      <label class="fld" id="e-qty-wrap"><span>Кол-во</span><input id="e-qty" inputmode="decimal" placeholder="1"></label>
+    </div>
+    <div class="row-btns">
+      <button value="save" class="btn-p">Сохранить</button>
+      <button value="delete" class="btn-s danger" id="e-del" formnovalidate>Удалить</button>
+      <button value="cancel" class="btn-s ghost" formnovalidate>Отмена</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+<script>window.AUTOCALC_AI_URL = 'https://sfgrwquitlnzlkyzashb.supabase.co/functions/v1/autocalc-ai';</script>
+<script src="parser.js?v=1"></script>
+<script src="filler.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
